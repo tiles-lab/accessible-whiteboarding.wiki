@@ -10,6 +10,8 @@ Modals exist inside of their own iframe and render with their own instance of Re
 
 ## Connect
 
+To avoid reading through long text/sticky notes, this approach truncates them after the first 15 characters. There is currently no way to view the full content of the item.
+
 ## Delete
 
 ## Edit
