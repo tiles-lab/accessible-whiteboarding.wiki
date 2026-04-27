@@ -4,6 +4,8 @@ See `src/utils`.
 
 # Hierarchy Item Metadata
 
-# Item Placement
+# Search
 
 # Canvas Functions
+
+# Item Placement
