@@ -74,5 +74,3 @@ NOTE: We currently do not support looping or cyclic graphs. A child Sticky Note 
 Note: While we do not render unsupported board items in the list, we still define a custom component as a clean fallback.
 
 <img width="712" height="255" alt="image" src="https://github.com/user-attachments/assets/24247da9-4b59-4138-b697-59a9f588e065" />
-
-# Utilities
