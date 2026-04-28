@@ -27,8 +27,40 @@ We currently have the following metadata:
 1. total sub-topics - number of descendant items from Sticky Note tree
 2. levels deep - highest number of levels between the Sticky Note and deepest descendant
 
-# Search
+# Search and Filtering
+See `src/utils/search.ts`.
+
+We support the following techniques of filtering the hierarchy:
+1. Text Search
+2. Filter by type
+
+Note that the direct results are displayed as the first level in the hierarchy, along with their descendants.
+
+<img width="357" height="25" alt="image" src="https://github.com/user-attachments/assets/a2998042-0ec4-41e9-8a0b-118c897a0c7e" />
+
+## Text Search
+Users can filter board items by a combination of:
+- StickyNote labels, tags, and color
+- Text content
+- Frame titles and color
+
+This can be extended by adding more properties in the query builder (see `isTextMatch` and `getSearchableText`).
+
+<img width="703" height="319" alt="image" src="https://github.com/user-attachments/assets/5009b6ed-f4a0-40c5-bde1-812372066f82" />
+
+## Filter by type
+Combined with text searching, we can further narrow down the list of search results by filtering by board item type:
+1. Sticky Note
+2. Frame
+3. Text
+
+By default, we display all types.
+
+<img width="180" height="106" alt="image" src="https://github.com/user-attachments/assets/ccb5e799-c84a-48cf-a14e-abd21adfd901" />
+
 
 # Canvas Functions
 
+
 # Item Placement
+
