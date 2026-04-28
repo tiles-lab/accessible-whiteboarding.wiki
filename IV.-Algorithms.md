@@ -20,7 +20,8 @@ The following records index often referenced items in the list for optimized pro
 # Hierarchy Item Metadata
 Some visual cues we wanted to expose that BLV users might find useful are related to a topic's tree density: how many sub-topics it contains and how deep a sub-topic goes. Since screenreader navigation can employ breadth or depth-first traversal of the hierarchy, we believe this information will help BLV users anticipate the time and effort needed to explore the topic.
 
-<img width="798" height="501" alt="image" src="https://github.com/user-attachments/assets/0668f926-e47d-40b9-be1b-8f3a7e1cb59e" />
+<img width="854" height="495" alt="image" src="https://github.com/user-attachments/assets/7a872be0-6969-4a7c-a5b2-8687a508bc6a" />
+
 
 ## Metadata
 We currently have the following metadata:
