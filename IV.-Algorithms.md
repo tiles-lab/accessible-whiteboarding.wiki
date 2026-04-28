@@ -81,14 +81,34 @@ interface Bounds {
 }
 ```
 
-
-
 1. `getSpatialBounds(): Bounds` - Miro's items' `origin` property is at the center of the element, so we return an absolute position following Miro's canvas coordinate system.
 2. `isOverlapping(a: Rect, b: Rect): boolean` - returns true whether two canvas elements overlap. Make sure to normalize both `Rect` with absolute positions.
 3. `canBeContainedIn(candidateItem: RelativeBounds, frame: Frame): boolean` - helpful when calculating whether the Frame can completely wrap the candidate item or if we need to expand it.
 4. `getAbsolutePosition(item: RelativeBounds, relativeParent?: HierarchyItemType): boolean` - normalizes a relatively positioned element (what Miro returns by default) to absolute bounds (Canvas' center as origin) to facilitate placement calculations.
 
 
-
 # Item Placement
+See `src/utils/item-placer.ts` and `src/utils/placement-strategy.ts`.
 
+By default, creating new items with Miro's Web SDK does not check for overlaps. This is important when creating items from the prototype so sighted users avoid missing invisible items buried by overlapping elements. 
+Miro's Web SDK has a [findEmptySpace()](https://developers.miro.com/docs/websdk-reference-board#findemptyspace) function, which is limited: placing an item within a frame is not possible because it considers that an overlap, and there's no option we can pass to fine-tune this.
+
+So we developed a custom placement algorithm to avoid overlaps.
+
+## Placement Strategy
+The current strategy we chose is a spiral to closely resemble how most concept mapping layouts look. New items follow an anti-clockwise placement that spirals out from the parent Sticky Note.
+
+<img width="749" height="530" alt="image" src="https://github.com/user-attachments/assets/4c818363-46e3-47a4-a4e3-22304d657748" />
+
+The prototype will be able to support multiple placement strategies by simply defining another function in `placement-strategy.ts` and calling that.
+
+## Expanding Frames
+When a frame is full and a new item will risk overlapping an element, the prototype expands the frame to accommodate the new item in its target position.
+
+<img width="773" height="505" alt="image" src="https://github.com/user-attachments/assets/3b7e4aac-3876-42be-9919-b55d4acc014f" />
+
+
+Steps:
+1. First create a new item at the desired absolute position. Using the parent's relative positions will fail because it will be out of bounds.
+2. Miro's Web SDK fails to attach a new item to a Frame if any part of the new item is outside the Frame's bounds, so we try to expand the Frame towards that items' bounds with some margin.
+3. We then attach the new item to the Frame by calling [Frame.add(item)](https://developers.miro.com/docs/websdk-reference-frame#add).
