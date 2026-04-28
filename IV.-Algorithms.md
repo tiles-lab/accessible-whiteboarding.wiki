@@ -60,6 +60,34 @@ By default, we display all types.
 
 
 # Canvas Functions
+See `src/utils/canvas-geometry.ts` and `src/utils/canvas-items.ts`.
+
+Miro's Canvas elements do not have a standard way of defining their bounds. Depending on whether an item is positioned relative to the board or a parent (`relativeTo` property), the value of the `origin` property changes:
+
+1. Relative to the board (see [Miro docs](https://developers.miro.com/docs/boards#position-relative-to-the-board))
+<img width="594" height="403" alt="image" src="https://github.com/user-attachments/assets/dac0e0ef-b315-4581-bd60-f74c88aec60d" />
+
+2. Relative to the parent item (see [Miro docs](https://developers.miro.com/docs/boards#position-relative-to-parent-items))
+<img width="591" height="330" alt="image" src="https://github.com/user-attachments/assets/6dc041af-ebe4-4d0e-b80a-ba66263e845b" />
+
+Here are a few utility typings and functions we developed to normalize calculations. 
+
+```ts
+interface Bounds {
+  xMin: number;
+  yMin: number;
+  xMax: number;
+  yMax: number;
+}
+```
+
+
+
+1. `getSpatialBounds(): Bounds` - Miro's items' `origin` property is at the center of the element, so we return an absolute position following Miro's canvas coordinate system.
+2. `isOverlapping(a: Rect, b: Rect): boolean` - returns true whether two canvas elements overlap. Make sure to normalize both `Rect` with absolute positions.
+3. `canBeContainedIn(candidateItem: RelativeBounds, frame: Frame): boolean` - helpful when calculating whether the Frame can completely wrap the candidate item or if we need to expand it.
+4. `getAbsolutePosition(item: RelativeBounds, relativeParent?: HierarchyItemType): boolean` - normalizes a relatively positioned element (what Miro returns by default) to absolute bounds (Canvas' center as origin) to facilitate placement calculations.
+
 
 
 # Item Placement
