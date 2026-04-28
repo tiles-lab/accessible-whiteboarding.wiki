@@ -14,10 +14,18 @@ The following records index often referenced items in the list for optimized pro
 1. We fetch board items from the Miro Web SDK.
 2. We transform the list of items into `HierarchyItem` tree models.  
   2.1 To optimize transforming the list into a tree structure, we build records to index commonly referenced entities.  
-  2.2 We then process each item into a `HierarchyItem` using the records.  
-3. The resulting list of HierarchyItems are passed to the hierarchy root for rendering.
+  2.2 We then process each item into a `HierarchyItem` model using the records.  
+3. The resulting list of `HierarchyItem` models  are passed to the hierarchy root for rendering.
 
 # Hierarchy Item Metadata
+Some visual cues we wanted to expose that BLV users might find useful are related to a topic's tree density: how many sub-topics it contains and how deep a sub-topic goes. Since screenreader navigation can employ breadth or depth-first traversal of the hierarchy, we believe this information will help BLV users anticipate the time and effort needed to explore the topic.
+
+<img width="798" height="501" alt="image" src="https://github.com/user-attachments/assets/0668f926-e47d-40b9-be1b-8f3a7e1cb59e" />
+
+## Metadata
+We currently have the following metadata:
+1. total sub-topics - number of descendant items from Sticky Note tree
+2. levels deep - highest number of levels between the Sticky Note and deepest descendant
 
 # Search
 
