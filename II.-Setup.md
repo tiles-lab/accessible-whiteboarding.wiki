@@ -61,6 +61,61 @@ In the Cloudflare Dashboard > Build > Workers & Pages, you will see the list of 
 
 <img width="1275" height="683" alt="image" src="https://github.com/user-attachments/assets/a7a2de7d-e3cf-404d-9bca-ffd0af3d20ca" />
 
+# Declaring the app on Miro
+## Open the Admin Console
+Open Miro and open your user settings by clicking on your avatar on the upper-right. Click on `Admin console`.
+
+<img width="322" height="539" alt="image" src="https://github.com/user-attachments/assets/0fbfd60f-3231-4647-812b-638b357e8925" />
+
+## Open your profile settings
+Click on your avatar again and click on `Profile`. 
+
+<img width="325" height="325" alt="image" src="https://github.com/user-attachments/assets/e28a1bcc-5cf4-409d-b7bd-35980eb7f939" />
+
+## Create a new Miro app
+Click on `Your apps` tab. This will open a dialog box to enter details such as your app name and team. In our example, we named it `Accessible Whiteboarding (Dev)`.
+You need to assign the app to a Miro developer team.
+
+Create one if you do not have one yet. Miro requires apps to be assigned to one.
+
+<img width="1233" height="645" alt="image" src="https://github.com/user-attachments/assets/90f78875-7e5d-40dd-85ec-512f934a2507" />
+
+## Set up the App URL
+Once created, Miro will redirect you to the app settings. Here, you can assign it a URL, board permissions, and configure other options. 
+
+Under `App URL` settings, copy and paste the domain of the deployment assigned in Cloudflare. Hit save.
+
+<img width="677" height="202" alt="image" src="https://github.com/user-attachments/assets/346683d8-d969-4d01-9c9f-24178a766c01" />
+
+## View the prototype in a Miro board
+The app should now be accessible in a Miro board that belongs to the development team you assigned the app to.
+
+Open a Miro board. Click on the purple plus (+) button in the left toolbar to view available Miro apps.
+`Accessible Whiteboarding (Dev)` should be listed below. Use the search box to find it more easily.
+Pinning it will move it to the top of the list for easier access.
+
+<img width="523" height="643" alt="image" src="https://github.com/user-attachments/assets/d1512fec-2d90-4ed8-8546-02ea64ee2e3c" />
+
+## Use the prototype
+Clicking on the `Accessible Whiteboarding (Dev)` list entry will open the app in a left panel.
+
+<img width="1227" height="646" alt="image" src="https://github.com/user-attachments/assets/e1e9416d-0647-44e1-b5a2-451d12acc13e" />
+
+# Sharing the app outside the team
+While the app is still in Draft state, it will not be installable from Miro's Marketplace, but a link can be shared to install it to teams outside of ours.
+
+Go back to `Your apps` and open the prototype settings from the list.
+<img width="1075" height="367" alt="image" src="https://github.com/user-attachments/assets/b1ce0c45-ff71-46d0-97fb-34bd4ac37c41" />
+
+Scroll to the bottom and until you see the `Share app` section. Hit `Copy`.
+<img width="670" height="184" alt="image" src="https://github.com/user-attachments/assets/1a6825e2-bb84-4476-a593-7967564d0a77" />
+
+In a new browser tab and open the copied link, which will prompt you to select a team to share the app to.
+Note: It does not have to be a Dev team for the app to be used.
+<img width="507" height="611" alt="image" src="https://github.com/user-attachments/assets/de3d4f0d-5b88-468d-bc43-91c698f639d9" />
+
+The app should now be accessible in boards under that team.
+
 # Known Limitations
 
 - The Miro Web SDK does not provide access to the title of the board.
