@@ -31,7 +31,7 @@ npm run build
 
 This will build all static assets in the `dist` folder by default.
 
-<img width="581" height="267" alt="image" src="https://github.com/user-attachments/assets/17fc16bc-6fb9-4719-ac0b-ed8849bd7154" />
+<img alt="image" src="https://github.com/user-attachments/assets/17fc16bc-6fb9-4719-ac0b-ed8849bd7154" />
 
 ## Create an account on Cloudflare
 Go to the [Cloudflare Dashboard](https://dash.cloudflare.com/login) and sign up.
@@ -56,7 +56,7 @@ Defining a project name will automatically create that project in the Cloudflare
 wrangler pages deploy ./dist --project-name=miro-a11y-wb
 ```
 
-## Prototype URL 
+## Manage deployments in the Cloudflare Dashboard 
 In the Cloudflare Dashboard > Build > Workers & Pages, you will see the list of deployed apps. In my dashboard, my app was assigned the https://miro-a11y-wb.pages.dev/ URL, which I can use to view my prototype in a browser and link it to Miro.
 
 <img width="1275" height="683" alt="image" src="https://github.com/user-attachments/assets/a7a2de7d-e3cf-404d-9bca-ffd0af3d20ca" />
