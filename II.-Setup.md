@@ -61,19 +61,25 @@ In the Cloudflare Dashboard > Build > Workers & Pages, you will see the list of 
 
 <img width="1275" height="683" alt="image" src="https://github.com/user-attachments/assets/a7a2de7d-e3cf-404d-9bca-ffd0af3d20ca" />
 
-# Declaring the app on Miro
-## Open the Admin Console
-Open Miro and open your user settings by clicking on your avatar on the upper-right. Click on `Admin console`.
+# Declare the app on Miro
+## Switch to a Development team
+Miro requires an app to be assigned to a Developer team. You may be part of multiple teams, so you will need to switch over to a Development team.  
 
-<img width="322" height="539" alt="image" src="https://github.com/user-attachments/assets/0fbfd60f-3231-4647-812b-638b357e8925" />
+Go back to the Miro dashboard. At the top-left of the screen, hover over to a Development team and click on the gear icon.
 
-## Open your profile settings
-Click on your avatar again and click on `Profile`. 
+<img width="1224" height="628" alt="image" src="https://github.com/user-attachments/assets/a1922d30-b839-4e2f-a06a-fb213c72ef4d" />
 
-<img width="325" height="325" alt="image" src="https://github.com/user-attachments/assets/e28a1bcc-5cf4-409d-b7bd-35980eb7f939" />
+## Go to Profile settings
+At the top-right of the screen, click on your avatar and click `Profile`.
+<img width="1221" height="633" alt="image" src="https://github.com/user-attachments/assets/75e859bb-2717-4a13-8e87-ed978448ff3e" />
+
+## Open `Your apps`
+In your profile settings, click on the `Your apps` tab to manage your apps.
+
+<img width="656" height="568" alt="image" src="https://github.com/user-attachments/assets/ae9dfef7-9edf-4128-ad80-f7d949ab8682" />
 
 ## Create a new Miro app
-Click on `Your apps` tab. This will open a dialog box to enter details such as your app name and team. In our example, we named it `Accessible Whiteboarding (Dev)`.
+Click on `Create new app`. This will open a dialog box to enter details such as your app name and team. In our example, we named it `Accessible Whiteboarding (Dev)`.
 You need to assign the app to a Miro developer team.
 
 Create one if you do not have one yet. Miro requires apps to be assigned to one.
@@ -83,7 +89,7 @@ Create one if you do not have one yet. Miro requires apps to be assigned to one.
 ## Set up the App URL
 Once created, Miro will redirect you to the app settings. Here, you can assign it a URL, board permissions, and configure other options. 
 
-Under `App URL` settings, copy and paste the domain of the deployment assigned in Cloudflare. Hit save.
+Under `App URL` settings, copy and paste the domain of the deployment assigned in Cloudflare. Hit `Save`.
 
 <img width="677" height="202" alt="image" src="https://github.com/user-attachments/assets/346683d8-d969-4d01-9c9f-24178a766c01" />
 
