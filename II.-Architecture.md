@@ -135,13 +135,17 @@ On submit, it reads `formData` and uses a `create` method from Miro determined b
 
 This modal also uses increments a `resetKey` state value to force InputElement to remount and clear its internal state. This is helpful when working with color maps.
 
-### Selecting a Parent Frame
-
-Both the add modal and the edit modal fetch all existing frames on the board (via `fetchParentIds`) and forwards these IDs and titles to the `InputElement` to populate a [parent frame selector](https://github.com/tiles-lab/accessible-whiteboarding/wiki/II.-Architecture#parent).
+Refer to [selecting a parent frame](https://github.com/tiles-lab/accessible-whiteboarding/wiki/II.-Architecture#selecting-a-parent-frame) in the edit section for more information about creating items assigned to a parent.
 
 ### Connect
 
 <!-- Screenshot -->
+
+The connect modal manages connector relationships between board items. As noted elsewhere, only bidirectional connections are supported.
+
+The modal displays a list of connections an item currently has and allow users to remove these connections using a remove button. It also displays a list of items that are currently available to connect to and allows users to add connections to these items using an add button. When a user creates a connection from an item, the item they create the connection from is considered the parent in the relationship.
+
+These connections use a snapped right-to-left [connector type](https://developers.miro.com/docs/connector_intro).
 
 ### Delete
 
@@ -158,6 +162,12 @@ This modal offers two options: confirm and cancel. On confirm, it fetches the it
 The edit modal renders with data that the existing item pre-populates.
 
 On submit, it uses the existing item's ID to fetch the item from Miro, iterate over the form fields to update each value (using dot-notation path splitting to update nested item properties without needing knowledge of their structure), and saves and syncs the item.
+
+### Selecting a Parent Frame
+
+Both the add modal and the edit modal fetch all existing frames on the board (via `fetchParentIds`) and forwards these IDs and titles to the `InputElement` to populate a [parent frame selector](https://github.com/tiles-lab/accessible-whiteboarding/wiki/II.-Architecture#parent).
+
+If an item already exists and has a `parentId` we would like to change, we must first disconnect that item from its previous parent (`disconnectFromParent()`, then calling the `sync` method on the item). We can then [place the item]() appropriately in an empty space on the board. Likewise, when we want to edit an item such that it no longer has a parent ID (i.e. its parent is the board itself), then we should call `findFramePlacement()` to find an empty space on the board.
 
 ## Modal Input
 
