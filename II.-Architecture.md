@@ -103,6 +103,8 @@ After the user [opens a modal](https://github.com/tiles-lab/accessible-whiteboar
 
 ### Headings/Titles
 
+<!-- Screenshot -->
+
 Each modal renders with a heading specific to the action it performs. This heading should match the title of the modal itself and is the first content the user focuses on. Due to lack of control over how this iframe renders, we manually adjust the focus of the modal to match the heading. Refer to the [Known Limitations](https://github.com/tiles-lab/accessible-whiteboarding/wiki/IV.-Known-Limitations#modals) section for further information.
 
 ### Action-Specific Content
@@ -114,22 +116,48 @@ Refer to the [Modal Types](https://github.com/tiles-lab/accessible-whiteboarding
 We wrap network requests involving form data submission in try/catch blocks for error-handling and also to provide feedback with users. We typically call `handleError` in the catch block and `handleToast` when all calls have been successfully made.
 
 #### Error Handling
+<!-- Screenshot -->
 A `handleError` function accepts two arguments: a simple, developer-created error message to display to users and an error object (of `unknown` type) to display in the console.
 
 #### Success Handling
+<!-- Screenshot -->
 A `handleToast` function accepts a developer-created message as an argument to display to users. After 2 seconds, it closes the modal.
 
 ## Modal Types
 
 ### Add
 
+<!-- Screenshot -->
+
+The add modal renders a form for creating a new (supported) board item. It looks at the shape of the `modalData` it receives to infer the item type. It then uses this item type to determine field definitions to pass to [`InputElement`](https://github.com/tiles-lab/accessible-whiteboarding/wiki/II.-Architecture#modal-input).
+
+On submit, it reads `formData` and uses a `create` method from Miro determined by the item type. Then, it calls `placeItem` to [position the new item relative to its parent in the hierarchy](https://github.com/tiles-lab/accessible-whiteboarding/wiki/III.-Algorithms#item-placement), where its hierarchy parent is determined by the `hierarchyItem` property on `modalData`.
+
+This modal also uses increments a `resetKey` state value to force InputElement to remount and clear its internal state. This is helpful when working with color maps.
+
+### Selecting a Parent Frame
+
+Both the add modal and the edit modal fetch all existing frames on the board (via `fetchParentIds`) and forwards these IDs and titles to the `InputElement` to populate a [parent frame selector](https://github.com/tiles-lab/accessible-whiteboarding/wiki/II.-Architecture#parent).
+
 ### Connect
 
-To avoid reading through long text/sticky notes, this approach truncates them after the first 15 characters. There is currently no way to view the full content of the item.
+<!-- Screenshot -->
 
 ### Delete
 
+<!-- Screenshot -->
+
+The delete modal is a confirmation dialog. It is also the only modal to open at a smaller size (300 px width x 150 px height, as opposed to 600 px width x 400 px height).
+
+This modal offers two options: confirm and cancel. On confirm, it fetches the item corresponding to the item ID and removes it from the board.
+
 ### Edit
+
+<!-- Screenshot -->
+
+The edit modal renders with data that the existing item pre-populates.
+
+On submit, it uses the existing item's ID to fetch the item from Miro, iterate over the form fields to update each value (using dot-notation path splitting to update nested item properties without needing knowledge of their structure), and saves and syncs the item.
 
 ## Modal Input
 
@@ -154,6 +182,8 @@ The `ColorOptions` component refers to an object that defines the possible value
 In contrast to the color map component, there are other times when Miro allows the user to select any color they would like. However, the user is not required to pick a color, and, when no color is present, the color should be considered transparent.
 
 To create a transparent item, the form data should not send a color value to Miro. However, the native browser color picker does not allow users to "clear" out color values, so a color value (by default black) will always be sent. To circumvent this issue, this component wraps the color input inside of a checkbox toggle so that the user can choose whether or not they would like to set a color. When they do not want to select a color, the form data will not send a color and thus we achieve the transparent color. This input is hidden and disabled when the checkbox is unchecked.
+
+To effectively use the color map, it is important to reset the internal state of the `InputElement` component. Otherwise, stale color information may be passed A resetKey state value is incremented on reset to force InputElement to fully remount and clear its internal state.
 
 Note that when if a user **is** required to pick a color, the default input component will handle rendering the input.
 
