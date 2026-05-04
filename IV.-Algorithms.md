@@ -11,7 +11,7 @@ The following records index often referenced items in the list for optimized pro
 <img width="1013" height="566" alt="image" src="https://github.com/user-attachments/assets/5991ae24-7a7d-4c2e-82b8-33387ca1d463" />
 
 ## Steps
-1. We fetch board items from the Miro Web SDK.
+1. We [fetch board items](https://github.com/tiles-lab/accessible-whiteboarding/wiki/IV.-Algorithms#fetching-board-items) from the Miro Web SDK.
 2. We transform the list of items into `HierarchyItem` tree models.  
   2.1 To optimize transforming the list into a tree structure, we build records to index commonly referenced entities.  
   2.2 We then process each item into a `HierarchyItem` model using the records.  
@@ -122,7 +122,7 @@ This handles four distinct paths for updating panel content:
 
 1. Loading initial panel content from Miro
 2. Refreshing content at scheduled intervals
-3. Triggering updates from `notifyBoardUpdate`
+3. Triggering [updates from the panel](https://github.com/tiles-lab/accessible-whiteboarding/wiki/IV.-Algorithms#updating-the-board)
 4. Triggering updates from Miro's native [event listeners](https://developers.miro.com/docs/websdk-reference-ui#on)
 
 It also ensures that the focus of a user's keyboard remains steady even when panel content updates.
