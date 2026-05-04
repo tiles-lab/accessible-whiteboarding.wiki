@@ -81,6 +81,44 @@ While the application itself opens in a [panel](https://developers.miro.com/docs
 
 Modals exist inside of their own iframe and render with their own instance of React.
 
+## File Structure
+
+```ts
+components // Render inside of the React div
+|- AddModal.tsx
+|- ConnectModal.tsx
+|- DeleteModal.tsx
+|- EditModal.tsx
+inputs
+|- ColorOptions.tsx
+|- InputElement.tsx
+|- RichTextInput.tsx
+index.html // Creating a div for the React component
+index.tsx // Creating the React component modals render with
+```
+
+## Rendering Modals
+
+After the user [opens a modal](https://github.com/tiles-lab/accessible-whiteboarding/wiki/III.-Algorithms#launching-modals), the modal window opens and displays it content using a React component created in `index.tsx`. There are three parts to this component: a heading/title, action-specific content, and user feedback.
+
+### Headings/Titles
+
+Each modal renders with a heading specific to the action it performs. This heading should match the title of the modal itself and is the first content the user focuses on. Due to lack of control over how this iframe renders, we manually adjust the focus of the modal to match the heading. Refer to the [Known Limitations](https://github.com/tiles-lab/accessible-whiteboarding/wiki/II.-Architecture#known-limitations) section at the end of the modal section for further information.
+
+### Action-Specific Content
+
+Refer to the [Modal Types](https://github.com/tiles-lab/accessible-whiteboarding/wiki/II.-Architecture#modal-types) section for further information.
+
+### User Feedback
+
+We wrap network requests involving form data submission in try/catch blocks for error-handling and also to provide feedback with users. We typically call `handleError` in the catch block and `handleToast` when all calls have been successfully made.
+
+#### Error Handling
+A `handleError` function accepts two arguments: a simple, developer-created error message to display to users and an error object (of `unknown` type) to display in the console.
+
+#### Success Handling
+A `handleToast` function accepts a developer-created message as an argument to display to users. After 2 seconds, it closes the modal.
+
 ## Modal Types
 
 ### Add
@@ -114,14 +152,6 @@ This is another select element that allows users to choose a different frame, wh
 Some Miro fields offer input in rich text. These fields accept input in HTML, render it as rich text, and then return output in HTML again. Miro selectively offers list input, so the difference between extended and not extended is the ability to add semantic list items.
 
 ## User Feedback
-
-We wrap network requests involving form data submission in try/catch blocks for error-handling and also to provide feedback with users. We typically call `handleError` in the catch block and `handleToast` when all calls have been successfully made.
-
-### Error Handling
-A `handleError` function accepts two arguments: a simple, developer-created error message to display to users and an error object (of `unknown` type) to display in the console.
-
-### Success Handling
-A `handleToast` function accepts a developer-created message as an argument to display to users. After 2 seconds, it closes the modal.
 
 ## Known Limitations
 
