@@ -135,19 +135,39 @@ To avoid reading through long text/sticky notes, this approach truncates them af
 
 To make the code more reusable, a single `InputElement` component exists that renders an input using **implicit labeling**.
 
+The `InputElement` maps a field `fieldType` to an appropriate UI component. It uses other properties from the `field` property from either `AddModalData` or `EditModalData` to further determine/fill out properties for a selected UI component. The `InputElement` also accepts an optional `parentFrames` attribute used exclusively in the [parent input](https://github.com/tiles-lab/accessible-whiteboarding/wiki/II.-Architecture#parent) component.
+
+Some components (defined further in the following sections) are custom components. By default though, the `InputElement` will return a standard `input` element whose `type` is determined by the `fieldType` property.
+
 ### Color Map
 
-Sometimes Miro allows users to choose any color they would like for a field. At other times, Miro limits the user to a specific range of colors. The color map component renders a select element that limits user selection to this specific range of colors.
+<!-- Screenshot -->
+
+Sometimes Miro allows users to choose any color they would like for a field. At other times, Miro limits the user to a specific range of colors. The color map component renders a select element that limits user selection to this specific range of colors. When no option has been selected, the light yellow option renders as the default.
+
+The `ColorOptions` component refers to an object that defines the possible values Miro accepts as colors for sticky notes.
 
 ### Color
 
+<!-- Screenshot -->
+
 In contrast to the color map component, there are other times when Miro allows the user to select any color they would like. However, the user is not required to pick a color, and, when no color is present, the color should be considered transparent.
+
+To create a transparent item, the form data should not send a color value to Miro. However, the native browser color picker does not allow users to "clear" out color values, so a color value (by default black) will always be sent. To circumvent this issue, this component wraps the color input inside of a checkbox toggle so that the user can choose whether or not they would like to set a color. When they do not want to select a color, the form data will not send a color and thus we achieve the transparent color. This input is hidden and disabled when the checkbox is unchecked.
+
+Note that when if a user **is** required to pick a color, the default input component will handle rendering the input.
 
 ### Parent
 
-This is another select element that allows users to choose a different frame, where the value of the select input is the ID of the frame and its label is its name.
+<!-- Screenshot -->
+
+This renders a `select` element that allows users to reassign the parent frame of an item. By default, the parent frame for an item is the "Board" option (i.e. an empty value, no parent). When an item has a parent, the `select` element renders with that parent pre-selected.
+
+This component renders option using the title of the frame. However, the value of each option is its ID.
 
 ### Rich Text/Extended Rich Text
+
+<!-- Screenshot -->
 
 Some Miro fields offer input in rich text. These fields accept input in HTML, render it as rich text, and then return output in HTML again. (Miro selectively offers list input, so the difference between choosing the `extended` variant or not is the ability to add semantic list items.)
 
