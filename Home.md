@@ -26,8 +26,3 @@ The web SDK enables a broad range of functionality. This application currently u
 | Modals | [Board UI documentation](https://developers.miro.com/docs/websdk-reference-ui) |
 | Sticky Notes | [Sticky note documentation](https://developers.miro.com/docs/websdk-reference-sticky-note) |
 | Text | [Text documentation](https://developers.miro.com/docs/websdk-reference-text) |
-
-## Known Limitations
-
-- Although the API allows users to retrieve the name of the current board, the web SDK does not currently permit this.
-- The web SDK provides an [experimental method for updating a board](https://developers.miro.com/docs/websdk-reference-ui#experimentalitemsupdate-event) when any item on the board has changed. However, this method limits the definition of an item update to a change in an items dimensions or placement.
