@@ -10,6 +10,10 @@
 
 - When handling successes (i.e. on `handleToast`), there is a check to confirm that a modal is open before triggering the action to close the modal. However, this check does not confirm that the modal to close is the same modal that triggered the `handleToast()` call. Theoretically, a user could quickly close the modal with the successful action and open a new modal that would close automatically as a result of the previous modal's manual closure.
 
+## Connect Modal
+
+To avoid reading through long text/sticky notes, this approach truncates them after the first 15 characters. There is currently no way to view the full content of the item.
+
 # useBoardItems Hook / Fetching Board Items
 
 The application makes calls to Miro every five seconds to ensure that board item data used in the panel does not become stale. When the [event listener](https://developers.miro.com/docs/websdk-reference-ui#on) for item updates becomes stable and expands to include all data-type updates, this function should be updated to leverage that instead of manually requesting new data from Miro.
