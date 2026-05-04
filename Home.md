@@ -1,6 +1,6 @@
 [Miro](https://www.miro.com) is a white boarding application used for virtual collaboration. It is commonly used in educational settings.
 
-Title II of the American Disabilities Act (ADA) stipulates that all public colleges and universities should comply with a requirement that website, mobile applications, and “other digital tools” should be fully accessible to individuals with disabilities. Despite its use in higher education, Miro is not fully accessible to blind or low vision (BVI) users.
+Title II of the American Disabilities Act (ADA) stipulates that all public colleges and universities should comply with a requirement that website, mobile applications, and “other digital tools” should be fully accessible to individuals with disabilities. Despite its use in higher education, Miro is not fully accessible to blind or low vision (BLV) users.
 
 # Concept Mapping
 
