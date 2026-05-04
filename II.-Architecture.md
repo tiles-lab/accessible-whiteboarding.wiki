@@ -149,4 +149,25 @@ This is another select element that allows users to choose a different frame, wh
 
 ### Rich Text/Extended Rich Text
 
-Some Miro fields offer input in rich text. These fields accept input in HTML, render it as rich text, and then return output in HTML again. Miro selectively offers list input, so the difference between extended and not extended is the ability to add semantic list items.
+Some Miro fields offer input in rich text. These fields accept input in HTML, render it as rich text, and then return output in HTML again. (Miro selectively offers list input, so the difference between choosing the `extended` variant or not is the ability to add semantic list items.)
+
+Instead of installing an additional package to handle rich text input, the `RichTextInput` is our own custom, HTML-based rich text editor. The editor directly manipulate the DOM for formatting operations instead of relying on [execCommand](https://developer.mozilla.org/en-US/docs/Web/API/Document/execCommand), which has since been deprecated. The editor syncs HTML content with a hidden `<input>` element that leverages a `syncToHidden()` function. This way, the form that renders the rich text input can read the value on submit through `FormData`. When the user is editing an existing item (i.e. an item with existing rich text), the `currentValue` of the form writes directly to the editor's `innerHTML`.
+
+The component has a toolbar that gives users access to the same formatting options available in Miro. Each button calls the `handleButtonMouseDown` function which prevents the default action (i.e. the focus changing) before the operation completes.
+
+| Toolbar Item | Implementation Strategy |
+| ------------ | ----------------------- |
+| Inline elements (`strong`, `em`, `u`, `s`, `a`) | `insertAtCursor` wraps the current select in the tag (or otherwise, unwraps it if the cursor is already inside of the tag) |
+| Line breaks (`br`) | `insertAtCursor` inserts a raw break node at the cursor point |
+| Lists (`ul`, `ol`) | `insertList` wraps the current paragraph in the selected list type (or otherwise either toggles the list off if the selection is already inside of a list; or switches between list types if the selection represents a different list type) |
+| Link insertion | Opens a prompt window where users can enter link text/URL. Before opening the prompt window, we save the current selection so that we can restore it once the prompt window closes |
+
+The behavior of the `ENTER` key (adjusted using the `handleKeyDown()` handler) changes depending on the context. Generally, it creates a new paragraph element. However, exceptions to this are listed in the following table.
+
+| Context | Enter Key Behavior |
+| ------- | ------------------ |
+| Inside of a list item element | Splits the list item into sibling list items |
+| Inside an empty list item element | Inserts a new paragraph element after the list and exits the list |
+| Inside of a paragraph element | Splits the paragraph into two paragraph elements |
+
+Additionally, the rich text input only supports plain-text pasting to improve predictably and consistency.
