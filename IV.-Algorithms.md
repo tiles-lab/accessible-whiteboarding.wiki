@@ -127,7 +127,28 @@ This handles four distinct paths for updating panel content:
 
 It also ensures that the focus of a user's keyboard remains steady even when panel content updates.
 
-Steps:
+```mermaid
+flowchart TD
+    Mount([Hook mounts]) --> InitFetch[miro.board.get]
+    Mount --> Fallback["Fallback timeout (50 ms)"]
+    InitFetch -->|resolves first| SetItems[setItems]
+    Fallback -->|fires first| SetItems
+
+    subgraph "Ongoing updates"
+        Poll["Polling interval (5 000 ms)"] --> Refresh
+        Broadcast["BroadcastChannel message\n(notifyBoardUpdate called by modal)"] --> Refresh
+        Refresh[refresh: miro.board.get] --> SetItems
+        MiroCreate["Miro event: items:create"] --> AppendItems[setItems — append]
+        MiroDelete["Miro event: items:delete"] --> FilterItems[setItems — filter out]
+    end
+
+    SetItems --> Render([Re-render])
+    AppendItems --> Render
+    FilterItems --> Render
+    Render --> FocusRestore["useLayoutEffect: restore focus\n(focusedIdRef)"]
+```
+
+## Steps
 
 1. Call `miro.board.get()`. Wait 50 ms for the function to resolve, then use its data to set items in the panel. If it does not resolve within the allotted time, the function uses fallback data instead. If the call to get board items from Miro resolves first, the fallback items are never used.
 
