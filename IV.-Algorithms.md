@@ -113,3 +113,24 @@ Steps:
 1. First create a new item at the desired absolute position. Using the parent's relative positions will fail because it will be out of bounds.
 2. Miro's Web SDK fails to attach a new item to a Frame if any part of the new item is outside the Frame's bounds, so we try to expand the Frame towards that items' bounds with some margin.
 3. We then attach the new item to the Frame by calling [Frame.add(item)](https://developers.miro.com/docs/websdk-reference-frame#add).
+
+# Fetching Board Items
+
+This application has a single hook (located in `src/hooks` unlike the other functions described here) for making sure items in the panel reflect the items on the board.
+
+## Known Limitations
+
+The application makes calls to Miro every five seconds to ensure that board item data used in the panel does not become stale. When the [event listener](https://developers.miro.com/docs/websdk-reference-ui#on) for item updates becomes stable and expands to include all data-type updates, this function should be updated to leverage that instead of manually requesting new data from Miro.
+
+# Updating the Board
+
+As mentioned in the [Known Limitations](https://github.com/tiles-lab/accessible-whiteboarding/wiki/I.-Introduction#known-limitations) section of the introduction to this wiki, Miro does not provide an event for listening to updates from board items that covers all types of data updates. (As of writing this, the [event listener](https://developers.miro.com/docs/websdk-reference-ui#on) for board item updates only covers updates to the positioning or dimensions of an item. Updates to its text content, for example, are not currently covered.)
+
+To address this limitation, the application uses its own utility function, `notifyBoardUpdate`, to update the content of the application. The `notifyBoardUpdate` function relies on functionality established in the `useBoardItems` hook discussed previously.
+
+The function works as follows:
+1. It opens a new [broadcast channel](https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel) using a shared channel name (`'accessible-whiteboarding-board-update'`).
+2. It posts a `null` message to all other same-origin browser contexts that are subscribed to the channel.
+3. It closes the channel (no response anticipated).
+
+We should call this function whenever we **edit** board content. Miro's native event listener can handle some actions (e.g. deleting, adding), but whenever an action involves updating an item, we need to call this utility to receive an immediate update to the board items on the panel. Although the edit modal explicitly edits items, some other actions (e.g. adding an item) can also qualify as editing an item whenever item creation is split across multiple steps. For this reason, the application calls `notifyBoardUpdate()` both when editing and adding items.
