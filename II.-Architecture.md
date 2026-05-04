@@ -103,7 +103,7 @@ After the user [opens a modal](https://github.com/tiles-lab/accessible-whiteboar
 
 ### Headings/Titles
 
-Each modal renders with a heading specific to the action it performs. This heading should match the title of the modal itself and is the first content the user focuses on. Due to lack of control over how this iframe renders, we manually adjust the focus of the modal to match the heading. Refer to the [Known Limitations](https://github.com/tiles-lab/accessible-whiteboarding/wiki/II.-Architecture#known-limitations) section at the end of the modal section for further information.
+Each modal renders with a heading specific to the action it performs. This heading should match the title of the modal itself and is the first content the user focuses on. Due to lack of control over how this iframe renders, we manually adjust the focus of the modal to match the heading. Refer to the [Known Limitations](https://github.com/tiles-lab/accessible-whiteboarding/wiki/IV.-Known-Limitations#modals) section for further information.
 
 ### Action-Specific Content
 
@@ -150,11 +150,3 @@ This is another select element that allows users to choose a different frame, wh
 ### Rich Text/Extended Rich Text
 
 Some Miro fields offer input in rich text. These fields accept input in HTML, render it as rich text, and then return output in HTML again. Miro selectively offers list input, so the difference between extended and not extended is the ability to add semantic list items.
-
-## User Feedback
-
-## Known Limitations
-
-- We do not have the ability to natively set a title element for Miro modals. This creates an accessibility issue where screen readers cannot announce the title of a modal. An [existing issue](https://github.com/tiles-lab/accessible-whiteboarding/issues/8) notes additional behavioral problems. Currently, we attempt to remedy these issues by making the title a focusable element with the tab index property and immediately focusing on the title when the modal DOM loads. The [pull request that introduces this functionality](https://github.com/tiles-lab/accessible-whiteboarding/pull/13) provides additional context.
-
-- When handling successes (i.e. on `handleToast`), there is a check to confirm that a modal is open before triggering the action to close the modal. However, this check does not confirm that the modal to close is the same modal that triggered the `handleToast()` call. Theoretically, a user could quickly close the modal with the successful action and open a new modal that would close automatically as a result of the previous modal's manual closure.
