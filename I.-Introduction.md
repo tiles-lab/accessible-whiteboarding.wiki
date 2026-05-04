@@ -6,7 +6,7 @@ Title II of the American Disabilities Act (ADA) stipulates that all public colle
 
 Concept mapping is a form of diagramming where users organization information and ideas. Users typically collect ideas in some sort of circle or box shape and connect these ideas using arrows. The following image depicts an example of a concept map:
 
-![image.png](attachment:a3e9f7f3-3dc9-4dda-afe0-e01a77c0f3dd:image.png)
+<img width="521" height="391" alt="Concept map for an EdTech course. The topic (EdTech) is a sticky note in the middle of the map, and other sticky notes branch off of it." src="https://github.com/user-attachments/assets/6d79d6bf-b937-490d-b18f-a2026d0e2c77" />
 
 # Intended Use of the Prototype
 
