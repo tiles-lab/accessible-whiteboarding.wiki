@@ -118,6 +118,29 @@ Steps:
 
 This application has a single hook (located in `src/hooks` unlike the other functions described here) for making sure items in the panel reflect the items on the board.
 
+This handles four distinct paths for updating panel content:
+
+1. Loading initial panel content from Miro
+2. Refreshing content at scheduled intervals
+3. Triggering updates from `notifyBoardUpdate`
+4. Triggering updates from Miro's native [event listeners](https://developers.miro.com/docs/websdk-reference-ui#on)
+
+It also ensures that the focus of a user's keyboard remains steady even when panel content updates.
+
+Steps:
+
+1. Call `miro.board.get()`. Wait 50 ms for the function to resolve, then use its data to set items in the panel. If it does not resolve within the allotted time, the function uses fallback data instead. If the call to get board items from Miro resolves first, the fallback items are never used.
+
+2. Create a `refresh` callback function that resets the items the hook returns with fresh data from Miro.
+
+3. Store the `id` of the element the user is currently focused on before updating state using a layout effect that re-focuses the same element after re-rendering.
+
+4. Define a polling interval (currently 5 seconds) to call the `refresh` function. We call the `refresh` function at this rate to make sure we capture any updates users make outside of the current panel.
+
+5. Subscribe to a broadcast channel shared with the `notifyBoardUpdate` function. We also call the `refresh` function whenever there is an update in this channel.
+
+6. Listen to events that Miro covers (i.e. `miro.board.ui.on('items:create', ...)` and `miro.board.ui.on('items:delete', ...)` and use the data returned from these event listeners to update panel items.
+
 ## Known Limitations
 
 The application makes calls to Miro every five seconds to ensure that board item data used in the panel does not become stale. When the [event listener](https://developers.miro.com/docs/websdk-reference-ui#on) for item updates becomes stable and expands to include all data-type updates, this function should be updated to leverage that instead of manually requesting new data from Miro.
@@ -128,7 +151,7 @@ As mentioned in the [Known Limitations](https://github.com/tiles-lab/accessible-
 
 To address this limitation, the application uses its own utility function, `notifyBoardUpdate`, to update the content of the application. The `notifyBoardUpdate` function relies on functionality established in the `useBoardItems` hook discussed previously.
 
-The function works as follows:
+Steps:
 1. It opens a new [broadcast channel](https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel) using a shared channel name (`'accessible-whiteboarding-board-update'`).
 2. It posts a `null` message to all other same-origin browser contexts that are subscribed to the channel.
 3. It closes the channel (no response anticipated).
