@@ -116,7 +116,11 @@ Refer to the [Modal Types](https://github.com/tiles-lab/accessible-whiteboarding
 We wrap network requests involving form data submission in try/catch blocks for error-handling and also to provide feedback with users. We typically call `handleError` in the catch block and `handleToast` when all calls have been successfully made.
 
 #### Error Handling
-<!-- Screenshot -->
+
+<img width="467" height="274" alt="Screenshot of the Delete Sticky Note modal with a failure message of 'Error deleting item'" src="https://github.com/user-attachments/assets/23f805f5-2d88-4710-959b-7fd33dcb18bf" />
+
+<img width="489" height="57" alt="Screenshot of the error message in the console after failing to delete a sticky note" src="https://github.com/user-attachments/assets/5ec3c42d-20f7-41b5-806b-c0e57816ef72" />
+
 A `handleError` function accepts two arguments: a simple, developer-created error message to display to users and an error object (of `unknown` type) to display in the console.
 
 #### Success Handling
