@@ -116,7 +116,7 @@ Steps:
 
 # Fetching Board Items
 
-This application has a single hook (located in `src/hooks` unlike the other functions described here) for making sure items in the panel reflect the items on the board.
+This application has a single hook called 'useBoardItems' (located in `src/hooks` unlike the other functions described here) for making sure items in the panel reflect the items on the board.
 
 This handles four distinct paths for updating panel content:
 
@@ -162,13 +162,9 @@ flowchart TD
 
 6. Listen to events that Miro covers (i.e. `miro.board.ui.on('items:create', ...)` and `miro.board.ui.on('items:delete', ...)` and use the data returned from these event listeners to update panel items.
 
-## Known Limitations
-
-The application makes calls to Miro every five seconds to ensure that board item data used in the panel does not become stale. When the [event listener](https://developers.miro.com/docs/websdk-reference-ui#on) for item updates becomes stable and expands to include all data-type updates, this function should be updated to leverage that instead of manually requesting new data from Miro.
-
 # Updating the Board
 
-As mentioned in the [Known Limitations](https://github.com/tiles-lab/accessible-whiteboarding/wiki/I.-Introduction#known-limitations) section of the introduction to this wiki, Miro does not provide an event for listening to updates from board items that covers all types of data updates. (As of writing this, the [event listener](https://developers.miro.com/docs/websdk-reference-ui#on) for board item updates only covers updates to the positioning or dimensions of an item. Updates to its text content, for example, are not currently covered.)
+As mentioned in the [Known Limitations](https://github.com/tiles-lab/accessible-whiteboarding/wiki/IV.-Known-Limitations#miro-web-sdk) section, Miro does not provide an event for listening to updates from board items that covers all types of data updates. (As of writing this, the [event listener](https://developers.miro.com/docs/websdk-reference-ui#on) for board item updates only covers updates to the positioning or dimensions of an item. Updates to its text content, for example, are not currently covered.)
 
 To address this limitation, the application uses its own utility function, `notifyBoardUpdate`, to update the content of the application. The `notifyBoardUpdate` function relies on functionality established in the `useBoardItems` hook discussed previously.
 
