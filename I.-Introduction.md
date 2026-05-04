@@ -20,8 +20,12 @@ The web SDK enables a broad range of functionality. This application currently u
 
 | Relevant Area | SDK Documentation Link |
 | ------ | ----------- |
+| Connectors | [Connector documentation](https://developers.miro.com/docs/websdk-reference-connector) |
 | CRUD actions involving board items | [Board documentation](https://developers.miro.com/docs/websdk-reference-board) |
+| Frames | [Frame documentation](https://developers.miro.com/docs/websdk-reference-frame) |
 | Modals | [Board UI documentation](https://developers.miro.com/docs/websdk-reference-ui) |
+| Sticky Notes | [Sticky note documentation](https://developers.miro.com/docs/websdk-reference-sticky-note) |
+| Text | [Text documentation](https://developers.miro.com/docs/websdk-reference-text) |
 
 ## Known Limitations
 
