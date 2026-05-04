@@ -103,7 +103,7 @@ After the user [opens a modal](https://github.com/tiles-lab/accessible-whiteboar
 
 ### Headings/Titles
 
-<!-- Screenshot -->
+<img width="688" height="80" alt="Screenshot of a Modal with a heading of 'Add Text'" src="https://github.com/user-attachments/assets/e4807d63-a507-475f-9ab3-7d412492b37d" />
 
 Each modal renders with a heading specific to the action it performs. This heading should match the title of the modal itself and is the first content the user focuses on. Due to lack of control over how this iframe renders, we manually adjust the focus of the modal to match the heading. Refer to the [Known Limitations](https://github.com/tiles-lab/accessible-whiteboarding/wiki/IV.-Known-Limitations#modals) section for further information.
 
@@ -120,14 +120,14 @@ We wrap network requests involving form data submission in try/catch blocks for 
 A `handleError` function accepts two arguments: a simple, developer-created error message to display to users and an error object (of `unknown` type) to display in the console.
 
 #### Success Handling
-<!-- Screenshot -->
+<img width="544" height="174" alt="Screenshot of the Edit Frame modal with a success toast of 'Item edited'" src="https://github.com/user-attachments/assets/9fdc7709-0c0f-4dd1-9ec2-00e277bb5930" />
 A `handleToast` function accepts a developer-created message as an argument to display to users. After 2 seconds, it closes the modal.
 
 ## Modal Types
 
 ### Add
 
-<!-- Screenshot -->
+<img width="729" height="519" alt="Screenshot of the Add Sticky Note modal" src="https://github.com/user-attachments/assets/87b316e9-dd00-48f5-8e2a-aaf1bbdb9bd8" />
 
 The add modal renders a form for creating a new (supported) board item. It looks at the shape of the `modalData` it receives to infer the item type. It then uses this item type to determine field definitions to pass to [`InputElement`](https://github.com/tiles-lab/accessible-whiteboarding/wiki/II.-Architecture#modal-input).
 
@@ -139,7 +139,7 @@ Refer to [selecting a parent frame](https://github.com/tiles-lab/accessible-whit
 
 ### Connect
 
-<!-- Screenshot -->
+<img width="723" height="522" alt="Screenshot of the Sticky Note Connections modal" src="https://github.com/user-attachments/assets/8a5d4500-e554-4fa5-a3cc-49953b83dce0" />
 
 The connect modal manages connector relationships between board items. As noted elsewhere, only bidirectional connections are supported.
 
@@ -149,7 +149,7 @@ These connections use a snapped right-to-left [connector type](https://developer
 
 ### Delete
 
-<!-- Screenshot -->
+<img width="470" height="269" alt="Screenshot of the Delete Text modal" src="https://github.com/user-attachments/assets/10279980-e249-4224-b613-ba4653ce6cf6" />
 
 The delete modal is a confirmation dialog. It is also the only modal to open at a smaller size (300 px width x 150 px height, as opposed to 600 px width x 400 px height).
 
@@ -157,7 +157,7 @@ This modal offers two options: confirm and cancel. On confirm, it fetches the it
 
 ### Edit
 
-<!-- Screenshot -->
+<img width="722" height="523" alt="Screenshot of the Edit Text modal" src="https://github.com/user-attachments/assets/15724404-c985-4fe9-9272-5f0d16b60a1f" />
 
 The edit modal renders with data that the existing item pre-populates.
 
@@ -167,7 +167,7 @@ On submit, it uses the existing item's ID to fetch the item from Miro, iterate o
 
 Both the add modal and the edit modal fetch all existing frames on the board (via `fetchParentIds`) and forwards these IDs and titles to the `InputElement` to populate a [parent frame selector](https://github.com/tiles-lab/accessible-whiteboarding/wiki/II.-Architecture#parent).
 
-If an item already exists and has a `parentId` we would like to change, we must first disconnect that item from its previous parent (`disconnectFromParent()`, then calling the `sync` method on the item). We can then [place the item]() appropriately in an empty space on the board. Likewise, when we want to edit an item such that it no longer has a parent ID (i.e. its parent is the board itself), then we should call `findFramePlacement()` to find an empty space on the board.
+If an item already exists and has a `parentId` we would like to change, we must first disconnect that item from its previous parent (`disconnectFromParent()`, then calling the `sync` method on the item). We can then [place the item](https://github.com/tiles-lab/accessible-whiteboarding/wiki/III.-Algorithms#item-placement) appropriately in an empty space on the board. Likewise, when we want to edit an item such that it no longer has a parent ID (i.e. its parent is the board itself), then we should call `findFramePlacement()` to find an empty space on the board.
 
 ## Modal Input
 
@@ -179,7 +179,7 @@ Some components (defined further in the following sections) are custom component
 
 ### Color Map
 
-<!-- Screenshot -->
+<img width="630" height="435" alt="Screenshot of a field labeled 'Fill Color' that uses a color map input" src="https://github.com/user-attachments/assets/4b73b1d2-7694-456d-8aad-dd0f1e631c68" />
 
 Sometimes Miro allows users to choose any color they would like for a field. At other times, Miro limits the user to a specific range of colors. The color map component renders a select element that limits user selection to this specific range of colors. When no option has been selected, the light yellow option renders as the default.
 
@@ -187,7 +187,7 @@ The `ColorOptions` component refers to an object that defines the possible value
 
 ### Color
 
-<!-- Screenshot -->
+<img width="262" height="325" alt="Screenshot of a 'Style.fillColor' field that uses an optional color picker input" src="https://github.com/user-attachments/assets/4f139fbe-6d0f-4d3e-9953-8d77f93461d6" />
 
 In contrast to the color map component, there are other times when Miro allows the user to select any color they would like. However, the user is not required to pick a color, and, when no color is present, the color should be considered transparent.
 
@@ -197,7 +197,7 @@ Note that when if a user **is** required to pick a color, the default input comp
 
 ### Parent
 
-<!-- Screenshot -->
+<img width="617" height="167" alt="Screenshot of a 'Frame' field that uses the parent input" src="https://github.com/user-attachments/assets/47f26859-34c5-43c4-b506-7b15d715d434" />
 
 This renders a `select` element that allows users to reassign the parent frame of an item. By default, the parent frame for an item is the "Board" option (i.e. an empty value, no parent). When an item has a parent, the `select` element renders with that parent pre-selected.
 
@@ -205,7 +205,9 @@ This component renders option using the title of the frame. However, the value o
 
 ### Rich Text/Extended Rich Text
 
-<!-- Screenshot -->
+<img width="610" height="120" alt="Screenshot of a 'Content' field that uses the non-extended rich text input" src="https://github.com/user-attachments/assets/27ed1611-c522-4344-9b5d-3d7bc3d44743" />
+
+<img width="605" height="122" alt="Screenshot of a 'Content' field that uses the extended rich text input" src="https://github.com/user-attachments/assets/a94e80e4-9fc5-4c4d-98b0-0138584117c7" />
 
 Some Miro fields offer input in rich text. These fields accept input in HTML, render it as rich text, and then return output in HTML again. (Miro selectively offers list input, so the difference between choosing the `extended` variant or not is the ability to add semantic list items.)
 
