@@ -4,6 +4,10 @@ Title II of the American Disabilities Act (ADA) stipulates that all public colle
 
 # Concept Mapping
 
+Concept mapping is a form of diagramming where users organization information and ideas. Users typically collect ideas in some sort of circle or box shape and connect these ideas using arrows. The following image depicts an example of a concept map:
+
+![image.png](attachment:a3e9f7f3-3dc9-4dda-afe0-e01a77c0f3dd:image.png)
+
 # Intended Use of the Prototype
 
 The goal of this application is to create a bridge for BVI users to interact with whiteboards in Miro. Specifically, this application seeks to allow BVI users to implement and interact with concept maps in Miro. The application exists as a panel that users can install and operate from within their Miro window. This panel application can be used in tandem with the broader Miro application itself.
