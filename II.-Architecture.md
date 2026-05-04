@@ -183,8 +183,6 @@ In contrast to the color map component, there are other times when Miro allows t
 
 To create a transparent item, the form data should not send a color value to Miro. However, the native browser color picker does not allow users to "clear" out color values, so a color value (by default black) will always be sent. To circumvent this issue, this component wraps the color input inside of a checkbox toggle so that the user can choose whether or not they would like to set a color. When they do not want to select a color, the form data will not send a color and thus we achieve the transparent color. This input is hidden and disabled when the checkbox is unchecked.
 
-To effectively use the color map, it is important to reset the internal state of the `InputElement` component. Otherwise, stale color information may be passed A resetKey state value is incremented on reset to force InputElement to fully remount and clear its internal state.
-
 Note that when if a user **is** required to pick a color, the default input component will handle rendering the input.
 
 ### Parent
