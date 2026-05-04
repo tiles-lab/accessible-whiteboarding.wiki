@@ -178,3 +178,19 @@ Steps:
 3. It closes the channel (no response anticipated).
 
 We should call this function whenever we **edit** board content. Miro's native event listener can handle some actions (e.g. deleting, adding), but whenever an action involves updating an item, we need to call this utility to receive an immediate update to the board items on the panel. Although the edit modal explicitly edits items, some other actions (e.g. adding an item) can also qualify as editing an item whenever item creation is split across multiple steps. For this reason, the application calls `notifyBoardUpdate()` both when editing and adding items.
+
+# Launching Modals
+
+To perform CRUD actions on the board, we select one of the buttons in an [item located on the panel](https://github.com/tiles-lab/accessible-whiteboarding/wiki/II.-Architecture#tree-board-items). After a user selects a button, a modal appears.
+
+We launch these modals by calling any of the following open modal functions:
+- `openAddModal()`
+- `openConnectModal()`
+- `openDeleteModal()`
+- `openEditModal()`
+
+Each function accepts some number of properties dependent on the type of modal being opened. For example, the edit modal requires a title, item, fields (i.e. the type of fields to edit), and optionally, a parent ID. Additionally, each modal requires an `action` property that is defined within the respective open modal function itself.
+
+Steps:
+1. Call `miro.board.ui.canOpenModal()` to confirm no other modal is open (i.e. that we can currently open a new modal)
+2. Call `miro.board.ui.openModal` using a generic type that corresponds the type of modal being opened (e.g. `<AddModalProperties>`)
