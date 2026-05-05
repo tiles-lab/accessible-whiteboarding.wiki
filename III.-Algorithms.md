@@ -190,3 +190,24 @@ Each function accepts some number of properties dependent on the type of modal b
 Steps:
 1. Call `miro.board.ui.canOpenModal()` to confirm no other modal is open (i.e. that we can currently open a new modal)
 2. Call `miro.board.ui.openModal` using a generic type that corresponds the type of modal being opened (e.g. `<AddModalProperties>`)
+
+# Playing Earcons
+
+Earcons are short audio cues that convey a particular meaning without using words. We use them when users focus on board items to signal the fill color of a sticky note. When the summary of a sticky note receives focus, the earcon plays.
+
+The `useAudio()` hook handles playing audio on keydown. The `useEarcon()` references the `useAudio()` after mapping the fill color of a sticky note to a particular sound.
+
+## Map of Colors to Earcon Sounds
+
+Base Color | Light Color | Dark Color | Base Sound | Light Sound | Dark Sound
+-- | -- | -- | -- | -- | --
+Yellow | Light Yellow | -- | Swell | Shakuhachi |  
+Orange |   |   | Bassoon |   |  
+Red |   |   | Tuba |   |  
+Pink | Light Pink |   | Cello | Erhu |  
+Violet |   |   | Piano |   |  
+Blue | Light Blue | Dark Blue | Steel Drum | Handpan | Kulintang
+Cyan |   |   | Harpsichord |   |  
+Green | Light Green | Dark Green | Bass Drum | Udu | Kick Drum
+Gray |   |   | Electric Guitar |   |  
+Black |   |   | Guitar |   |  
