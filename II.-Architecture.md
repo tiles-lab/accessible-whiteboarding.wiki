@@ -8,6 +8,7 @@ data
 |- sample-items.json
 |- // other offline data useful for prototyping
 src
+|- assets
 |- components // React components to render the prototype hierarchy
 |- config // Global config objects
 |- hooks // React hooks
