@@ -105,6 +105,15 @@ Clicking on the `Accessible Whiteboarding (Dev)` list entry will open the app in
 
 <img width="1227" height="646" alt="image" src="https://github.com/user-attachments/assets/e1e9416d-0647-44e1-b5a2-451d12acc13e" />
 
+# Updating the app
+Simply rebuild the production version of the app and push the static assets using Wrangler.
+
+```sh
+npm run build
+
+wrangler pages deploy ./dist --project-name=miro-a11y-wb
+```
+
 # Sharing the app outside the team
 While the app is still in Draft state, it will not be installable from Miro's Marketplace, but a link can be shared to install it to teams outside of ours.
 
