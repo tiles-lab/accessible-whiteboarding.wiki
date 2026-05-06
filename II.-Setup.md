@@ -1,5 +1,3 @@
-Welcome to the accessible-whiteboarding wiki!
-
 # Installation
 ## In your terminal, clone the git repository.
 ```sh
@@ -110,18 +108,15 @@ Clicking on the `Accessible Whiteboarding (Dev)` list entry will open the app in
 # Sharing the app outside the team
 While the app is still in Draft state, it will not be installable from Miro's Marketplace, but a link can be shared to install it to teams outside of ours.
 
-Go back to `Your apps` and open the prototype settings from the list.
+Go back to `Your apps` and open the prototype settings from the list.  
 <img width="1075" height="367" alt="image" src="https://github.com/user-attachments/assets/b1ce0c45-ff71-46d0-97fb-34bd4ac37c41" />
 
-Scroll to the bottom and until you see the `Share app` section. Hit `Copy`.
+Scroll to the bottom and until you see the `Share app` section. Hit `Copy`.  
 <img width="670" height="184" alt="image" src="https://github.com/user-attachments/assets/1a6825e2-bb84-4476-a593-7967564d0a77" />
 
-In a new browser tab and open the copied link, which will prompt you to select a team to share the app to.
+In a new browser tab and open the copied link, which will prompt you to select a team to share the app to.  
 Note: It does not have to be a Dev team for the app to be used.
+
 <img width="507" height="611" alt="image" src="https://github.com/user-attachments/assets/de3d4f0d-5b88-468d-bc43-91c698f639d9" />
 
 The app should now be accessible in boards under that team.
-
-# Known Limitations
-
-- The Miro Web SDK does not provide access to the title of the board.
