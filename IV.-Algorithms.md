@@ -96,12 +96,17 @@ Miro's Web SDK has a [findEmptySpace()](https://developers.miro.com/docs/websdk-
 
 So we developed a custom placement algorithm to avoid overlaps.
 
-## Placement Strategy
-The current strategy we chose is a spiral to closely resemble how most concept mapping layouts look. New items follow an anti-clockwise placement that spirals out from the parent Sticky Note.
+## Sticky Note and Text Placement Strategy
+The current strategy we chose is a spiral to closely resemble how most concept mapping layouts look. New items follow a clockwise placement that spirals out from the parent Sticky Note. By default, the main Sticky Note will be calculated from the center of the frame or board.
 
-<img width="749" height="530" alt="image" src="https://github.com/user-attachments/assets/4c818363-46e3-47a4-a4e3-22304d657748" />
+<img width="617" height="395" alt="image" src="https://github.com/user-attachments/assets/c46e3c4d-86f1-4bb4-88b1-f414ac69bd31" />
 
 The prototype will be able to support multiple placement strategies by simply defining another function in `placement-strategy.ts` and calling that.
+
+## Frame Placement Strategy
+Creating frames follow a grid alignment with top-bottom left-right ordering. Creating a new one would put it to the right of an existing frame.Each row consists of 4 frames and a new row is created below after the row is filled.
+
+<img width="515" height="221" alt="image" src="https://github.com/user-attachments/assets/6de7ea03-4173-4489-90ab-bdefb729dd3d" />
 
 ## Expanding Frames
 When a frame is full and a new item will risk overlapping an element, the prototype expands the frame to accommodate the new item in its target position.
